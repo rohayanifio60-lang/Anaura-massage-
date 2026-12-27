@@ -29,16 +29,23 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --no-audit --no-fund || npm install --no-audit --no-fund --legacy-peer-deps
           else
-            npm install
+            npm install --no-audit --no-fund --legacy-peer-deps
           fi
 
       - name: Build production site
         run: npm run build
 
-      - name: Ensure SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html
+      - name: Preserve SPA fallback and custom domain CNAME
+        run: |
+          cp dist/index.html dist/404.html
+          if [ -f CNAME ]; then
+            cp CNAME dist/CNAME
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -62,7 +62,7 @@ export function ServicesSection({ onSelectService, onBookService }: ServicesSect
           <div
             role="tablist"
             aria-label="Filter kategori layanan"
-            className="flex items-center gap-1 p-1 bg-[#EFEEE8] rounded-xl overflow-x-auto max-w-full shrink-0"
+            className="flex items-center justify-between sm:justify-start gap-0.5 sm:gap-1 p-1 bg-[#EFEEE8] rounded-xl w-full sm:w-auto shrink-0"
           >
             {FILTER_OPTIONS.map((category) => {
               const isSelected = activeFilter === category;
@@ -73,7 +73,7 @@ export function ServicesSection({ onSelectService, onBookService }: ServicesSect
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(category)}
-                  className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C4A] ${
+                  className={`px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-lg text-[11px] sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C4A] ${
                     isSelected
                       ? 'bg-white text-[#1D2622] shadow-sm'
                       : 'text-[#58635E] hover:text-[#1D2622]'

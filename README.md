@@ -54,12 +54,12 @@ npm run preview
 
 ## Deploy Otomatis ke GitHub Pages
 
-Repositori ini sudah dilengkapi file workflow `.github/workflows/deploy.yml`.
+Repositori ini sudah dilengkapi file workflow `.github/workflows/deploy.yml` (termasuk menjaga file `CNAME` domain kustom bila tersedia).
 
 1. Push seluruh file proyek ke branch `main` (atau `master`) di repositori GitHub Anda.
 2. Buka tab **Settings → Pages** di repositori GitHub.
-3. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
-4. Workflow **Deploy to GitHub Pages** akan berjalan otomatis, membangun folder `dist/`, dan menayangkan website Anda secara langsung.
+3. Pada bagian **Build and deployment → Source**, ubah dari *Deploy from a branch* menjadi **GitHub Actions**.
+4. Workflow **Deploy to GitHub Pages** akan berjalan otomatis, membangun folder `dist/`, menyalin `CNAME` (jika ada), dan menayangkan website Anda secara langsung.
 
 ---
 

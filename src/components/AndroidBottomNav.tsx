@@ -1,4 +1,5 @@
-import { Home, Sparkles, CalendarCheck } from 'lucide-react';
+import { Home, CalendarCheck } from 'lucide-react';
+import { LotusIcon } from './LotusIcon';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -12,7 +13,7 @@ export function AndroidBottomNav({ activeSection, onNavigate }: AndroidBottomNav
 
   const navItems = [
     { id: 'beranda', label: 'Beranda', icon: Home },
-    { id: 'layanan', label: 'Layanan', icon: Sparkles },
+    { id: 'layanan', label: 'Layanan', icon: LotusIcon },
     { id: 'reservasi', label: 'Reservasi', icon: CalendarCheck },
   ];
 
@@ -41,7 +42,11 @@ export function AndroidBottomNav({ activeSection, onNavigate }: AndroidBottomNav
                   isActive ? 'bg-[#DCE9E3] text-[#144436]' : 'bg-transparent text-[#58635E]'
                 }`}
               >
-                <Icon className="w-[19px] h-[19px]" strokeWidth={isActive ? 2.3 : 1.9} aria-hidden="true" />
+                <Icon
+                  className={item.id === 'layanan' ? 'w-[21px] h-[21px]' : 'w-[19px] h-[19px]'}
+                  strokeWidth={item.id === 'layanan' ? (isActive ? 1.85 : 1.55) : (isActive ? 2.2 : 1.85)}
+                  aria-hidden="true"
+                />
               </span>
               <span
                 className={`text-[11px] leading-none tracking-tight ${
