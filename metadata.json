@@ -1,0 +1,6 @@
+{
+  "name": "Anaura Massage Home Spa",
+  "description": "Layanan pijat dan home spa panggilan profesional 24 jam untuk pria dan wanita. Body Massage, Massage Lulur, Totok Wajah, Deep Tissue, dan Swedish Massage langsung ke rumah, hotel, atau apartemen Anda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
